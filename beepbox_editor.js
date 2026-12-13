@@ -96,7 +96,7 @@ var beepbox = (function (exports) {
             }).then((arrayBuffer) => {
                 return sampleLoaderAudioContext.decodeAudioData(arrayBuffer);
             }).then((audioBuffer) => {
-                const samples = centerWave$1(Array.from(audioBuffer.getChannelData(0)));
+                const samples = centerWave(Array.from(audioBuffer.getChannelData(0)));
                 const integratedSamples = performIntegral(samples);
                 chipWave.samples = integratedSamples;
                 rawChipWave.samples = samples;
@@ -124,33 +124,6 @@ var beepbox = (function (exports) {
                     closedSampleLoaderAudioContext = true;
                     sampleLoaderAudioContext.close();
                 }
-            });
-        });
-    }
-    function startLoadingSoundfont(url, chipWaveIndex) {
-        return __awaiter$2(this, void 0, void 0, function* () {
-            if (OFFLINE) {
-                if (url.slice(0, 5) === "file:") {
-                    const dirname = yield getDirname();
-                    const joined = yield pathJoin(dirname, url.slice(5));
-                    url = joined;
-                }
-            }
-            fetch(url).then((response) => {
-                if (!response.ok) {
-                    sampleLoadingState.statusTable[chipWaveIndex] = 2;
-                    return Promise.reject(new Error("Couldn't load soundfont"));
-                }
-                return response.arrayBuffer();
-            }).then(() => {
-                sampleLoadingState.samplesLoaded++;
-                sampleLoadingState.statusTable[chipWaveIndex] = 1;
-                sampleLoadEvents.dispatchEvent(new SampleLoadedEvent(sampleLoadingState.totalSamples, sampleLoadingState.samplesLoaded, sampleLoadingState.samplesFailed));
-            }).catch((error) => {
-                sampleLoadingState.statusTable[chipWaveIndex] = 2;
-                sampleLoadingState.samplesFailed++;
-                sampleLoadEvents.dispatchEvent(new SampleLoadedEvent(sampleLoadingState.totalSamples, sampleLoadingState.samplesLoaded, sampleLoadingState.samplesFailed));
-                console.log("Failed to load " + url + ":\n" + error);
             });
         });
     }
@@ -272,76 +245,76 @@ var beepbox = (function (exports) {
                     "kirby_samples.js"
                 ],
                 getSampleArrays: () => [
-                    centerWave$1(kicksample),
-                    centerWave$1(snaresample),
-                    centerWave$1(pianosample),
-                    centerWave$1(WOWsample),
-                    centerWave$1(overdrivesample),
-                    centerWave$1(trumpetsample),
-                    centerWave$1(saxophonesample),
-                    centerWave$1(orchhitsample),
-                    centerWave$1(detatchedviolinsample),
-                    centerWave$1(synthsample),
-                    centerWave$1(sonic3snaresample),
-                    centerWave$1(comeonsample),
-                    centerWave$1(choirsample),
-                    centerWave$1(overdrivensample),
-                    centerWave$1(flutesample),
-                    centerWave$1(legatoviolinsample),
-                    centerWave$1(tremoloviolinsample),
-                    centerWave$1(amenbreaksample),
-                    centerWave$1(pizzicatoviolinsample),
-                    centerWave$1(timallengruntsample),
-                    centerWave$1(tubasample),
-                    centerWave$1(loopingcymbalsample),
-                    centerWave$1(kickdrumsample),
-                    centerWave$1(snaredrumsample),
-                    centerWave$1(closedhihatsample),
-                    centerWave$1(foothihatsample),
-                    centerWave$1(openhihatsample),
-                    centerWave$1(crashsample),
-                    centerWave$1(pianoC4sample),
-                    centerWave$1(liverpadsample),
-                    centerWave$1(marimbasample),
-                    centerWave$1(susdotwavsample),
-                    centerWave$1(wackyboxttssample),
-                    centerWave$1(peppersteak1),
-                    centerWave$1(peppersteak2),
-                    centerWave$1(vinyl),
-                    centerWave$1(slapbass),
-                    centerWave$1(hdeboverdrive),
-                    centerWave$1(sunsoftbass),
-                    centerWave$1(masculinechoir),
-                    centerWave$1(femininechoir),
-                    centerWave$1(southtololoche),
-                    centerWave$1(harp),
-                    centerWave$1(panflute),
-                    centerWave$1(krumhorn),
-                    centerWave$1(timpani),
-                    centerWave$1(crowdhey),
-                    centerWave$1(warioland4brass),
-                    centerWave$1(warioland4organ),
-                    centerWave$1(warioland4daow),
-                    centerWave$1(warioland4hourchime),
-                    centerWave$1(warioland4tick),
-                    centerWave$1(kirbykick),
-                    centerWave$1(kirbysnare),
-                    centerWave$1(kirbybongo),
-                    centerWave$1(kirbyclick),
-                    centerWave$1(funkkick),
-                    centerWave$1(funksnare),
-                    centerWave$1(funksnareleft),
-                    centerWave$1(funksnareright),
-                    centerWave$1(funktomhigh),
-                    centerWave$1(funktomlow),
-                    centerWave$1(funkhihatclosed),
-                    centerWave$1(funkhihathalfopen),
-                    centerWave$1(funkhihatopen),
-                    centerWave$1(funkhihatopentip),
-                    centerWave$1(funkhihatfoot),
-                    centerWave$1(funkcrash),
-                    centerWave$1(funkcrashtip),
-                    centerWave$1(funkride)
+                    centerWave(kicksample),
+                    centerWave(snaresample),
+                    centerWave(pianosample),
+                    centerWave(WOWsample),
+                    centerWave(overdrivesample),
+                    centerWave(trumpetsample),
+                    centerWave(saxophonesample),
+                    centerWave(orchhitsample),
+                    centerWave(detatchedviolinsample),
+                    centerWave(synthsample),
+                    centerWave(sonic3snaresample),
+                    centerWave(comeonsample),
+                    centerWave(choirsample),
+                    centerWave(overdrivensample),
+                    centerWave(flutesample),
+                    centerWave(legatoviolinsample),
+                    centerWave(tremoloviolinsample),
+                    centerWave(amenbreaksample),
+                    centerWave(pizzicatoviolinsample),
+                    centerWave(timallengruntsample),
+                    centerWave(tubasample),
+                    centerWave(loopingcymbalsample),
+                    centerWave(kickdrumsample),
+                    centerWave(snaredrumsample),
+                    centerWave(closedhihatsample),
+                    centerWave(foothihatsample),
+                    centerWave(openhihatsample),
+                    centerWave(crashsample),
+                    centerWave(pianoC4sample),
+                    centerWave(liverpadsample),
+                    centerWave(marimbasample),
+                    centerWave(susdotwavsample),
+                    centerWave(wackyboxttssample),
+                    centerWave(peppersteak1),
+                    centerWave(peppersteak2),
+                    centerWave(vinyl),
+                    centerWave(slapbass),
+                    centerWave(hdeboverdrive),
+                    centerWave(sunsoftbass),
+                    centerWave(masculinechoir),
+                    centerWave(femininechoir),
+                    centerWave(southtololoche),
+                    centerWave(harp),
+                    centerWave(panflute),
+                    centerWave(krumhorn),
+                    centerWave(timpani),
+                    centerWave(crowdhey),
+                    centerWave(warioland4brass),
+                    centerWave(warioland4organ),
+                    centerWave(warioland4daow),
+                    centerWave(warioland4hourchime),
+                    centerWave(warioland4tick),
+                    centerWave(kirbykick),
+                    centerWave(kirbysnare),
+                    centerWave(kirbybongo),
+                    centerWave(kirbyclick),
+                    centerWave(funkkick),
+                    centerWave(funksnare),
+                    centerWave(funksnareleft),
+                    centerWave(funksnareright),
+                    centerWave(funktomhigh),
+                    centerWave(funktomlow),
+                    centerWave(funkhihatclosed),
+                    centerWave(funkhihathalfopen),
+                    centerWave(funkhihatopen),
+                    centerWave(funkhihatopentip),
+                    centerWave(funkhihatfoot),
+                    centerWave(funkcrash),
+                    centerWave(funkcrashtip),
+                    centerWave(funkride)
                 ],
             },
             {
@@ -354,10 +327,10 @@ var beepbox = (function (exports) {
                 ],
                 associatedScripts: ["nintaribox_samples.js"],
                 getSampleArrays: () => [
-                    centerWave$1(chronoperc1finalsample),
-                    centerWave$1(synthkickfmsample),
-                    centerWave$1(woodclicksample),
-                    centerWave$1(acousticsnaresample)
+                    centerWave(chronoperc1finalsample),
+                    centerWave(synthkickfmsample),
+                    centerWave(woodclicksample),
+                    centerWave(acousticsnaresample)
                 ],
             },
             {
@@ -377,17 +350,17 @@ var beepbox = (function (exports) {
                 ],
                 associatedScripts: ["mario_paintbox_samples.js"],
                 getSampleArrays: () => [
-                    centerWave$1(catpaintboxsample),
-                    centerWave$1(gameboypaintboxsample),
-                    centerWave$1(mariopaintboxsample),
-                    centerWave$1(drumpaintboxsample),
-                    centerWave$1(yoshipaintboxsample),
-                    centerWave$1(starpaintboxsample),
-                    centerWave$1(fireflowerpaintboxsample),
-                    centerWave$1(dogpaintbox),
-                    centerWave$1(oinkpaintbox),
-                    centerWave$1(swanpaintboxsample),
-                    centerWave$1(facepaintboxsample)
+                    centerWave(catpaintboxsample),
+                    centerWave(gameboypaintboxsample),
+                    centerWave(mariopaintboxsample),
+                    centerWave(drumpaintboxsample),
+                    centerWave(yoshipaintboxsample),
+                    centerWave(starpaintboxsample),
+                    centerWave(fireflowerpaintboxsample),
+                    centerWave(dogpaintbox),
+                    centerWave(oinkpaintbox),
+                    centerWave(swanpaintboxsample),
+                    centerWave(facepaintboxsample)
                 ],
             }
         ];
@@ -528,15 +501,15 @@ var beepbox = (function (exports) {
     Config.distortionBaseVolume = 0.011;
     Config.bitcrusherBaseVolume = 0.010;
     Config.rawChipWaves = toNameMap([
-        { name: "rounded", expression: 0.94, samples: centerWave$1([0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6, 0.5, 0.4, 0.2, 0.0, -0.2, -0.4, -0.5, -0.6, -0.7, -0.8, -0.85, -0.9, -0.95, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -0.95, -0.9, -0.85, -0.8, -0.7, -0.6, -0.5, -0.4, -0.2]) },
-        { name: "triangle", expression: 1.0, samples: centerWave$1([1.0 / 15.0, 3.0 / 15.0, 5.0 / 15.0, 7.0 / 15.0, 9.0 / 15.0, 11.0 / 15.0, 13.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 13.0 / 15.0, 11.0 / 15.0, 9.0 / 15.0, 7.0 / 15.0, 5.0 / 15.0, 3.0 / 15.0, 1.0 / 15.0, -1.0 / 15.0, -3.0 / 15.0, -5.0 / 15.0, -7.0 / 15.0, -9.0 / 15.0, -11.0 / 15.0, -13.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -13.0 / 15.0, -11.0 / 15.0, -9.0 / 15.0, -7.0 / 15.0, -5.0 / 15.0, -3.0 / 15.0, -1.0 / 15.0]) },
-        { name: "square", expression: 0.5, samples: centerWave$1([1.0, -1.0]) },
-        { name: "1/4 pulse", expression: 0.5, samples: centerWave$1([1.0, -1.0, -1.0, -1.0]) },
-        { name: "1/8 pulse", expression: 0.5, samples: centerWave$1([1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]) },
-        { name: "sawtooth", expression: 0.65, samples: centerWave$1([1.0 / 31.0, 3.0 / 31.0, 5.0 / 31.0, 7.0 / 31.0, 9.0 / 31.0, 11.0 / 31.0, 13.0 / 31.0, 15.0 / 31.0, 17.0 / 31.0, 19.0 / 31.0, 21.0 / 31.0, 23.0 / 31.0, 25.0 / 31.0, 27.0 / 31.0, 29.0 / 31.0, 31.0 / 31.0, -31.0 / 31.0, -29.0 / 31.0, -27.0 / 31.0, -25.0 / 31.0, -23.0 / 31.0, -21.0 / 31.0, -19.0 / 31.0, -17.0 / 31.0, -15.0 / 31.0, -13.0 / 31.0, -11.0 / 31.0, -9.0 / 31.0, -7.0 / 31.0, -5.0 / 31.0, -3.0 / 31.0, -1.0 / 31.0]) },
-        { name: "double saw", expression: 0.5, samples: centerWave$1([0.0, -0.2, -0.4, -0.6, -0.8, -1.0, 1.0, -0.8, -0.6, -0.4, -0.2, 1.0, 0.8, 0.6, 0.4, 0.2]) },
-        { name: "double pulse", expression: 0.4, samples: centerWave$1([1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0]) },
-        { name: "spiky", expression: 0.4, samples: centerWave$1([1.0, -1.0, 1.0, -1.0, 1.0, 0.0]) },
+        { name: "rounded", expression: 0.94, samples: centerWave([0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6, 0.5, 0.4, 0.2, 0.0, -0.2, -0.4, -0.5, -0.6, -0.7, -0.8, -0.85, -0.9, -0.95, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -0.95, -0.9, -0.85, -0.8, -0.7, -0.6, -0.5, -0.4, -0.2]) },
+        { name: "triangle", expression: 1.0, samples: centerWave([1.0 / 15.0, 3.0 / 15.0, 5.0 / 15.0, 7.0 / 15.0, 9.0 / 15.0, 11.0 / 15.0, 13.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 13.0 / 15.0, 11.0 / 15.0, 9.0 / 15.0, 7.0 / 15.0, 5.0 / 15.0, 3.0 / 15.0, 1.0 / 15.0, -1.0 / 15.0, -3.0 / 15.0, -5.0 / 15.0, -7.0 / 15.0, -9.0 / 15.0, -11.0 / 15.0, -13.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -13.0 / 15.0, -11.0 / 15.0, -9.0 / 15.0, -7.0 / 15.0, -5.0 / 15.0, -3.0 / 15.0, -1.0 / 15.0]) },
+        { name: "square", expression: 0.5, samples: centerWave([1.0, -1.0]) },
+        { name: "1/4 pulse", expression: 0.5, samples: centerWave([1.0, -1.0, -1.0, -1.0]) },
+        { name: "1/8 pulse", expression: 0.5, samples: centerWave([1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]) },
+        { name: "sawtooth", expression: 0.65, samples: centerWave([1.0 / 31.0, 3.0 / 31.0, 5.0 / 31.0, 7.0 / 31.0, 9.0 / 31.0, 11.0 / 31.0, 13.0 / 31.0, 15.0 / 31.0, 17.0 / 31.0, 19.0 / 31.0, 21.0 / 31.0, 23.0 / 31.0, 25.0 / 31.0, 27.0 / 31.0, 29.0 / 31.0, 31.0 / 31.0, -31.0 / 31.0, -29.0 / 31.0, -27.0 / 31.0, -25.0 / 31.0, -23.0 / 31.0, -21.0 / 31.0, -19.0 / 31.0, -17.0 / 31.0, -15.0 / 31.0, -13.0 / 31.0, -11.0 / 31.0, -9.0 / 31.0, -7.0 / 31.0, -5.0 / 31.0, -3.0 / 31.0, -1.0 / 31.0]) },
+        { name: "double saw", expression: 0.5, samples: centerWave([0.0, -0.2, -0.4, -0.6, -0.8, -1.0, 1.0, -0.8, -0.6, -0.4, -0.2, 1.0, 0.8, 0.6, 0.4, 0.2]) },
+        { name: "double pulse", expression: 0.4, samples: centerWave([1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0]) },
+        { name: "spiky", expression: 0.4, samples: centerWave([1.0, -1.0, 1.0, -1.0, 1.0, 0.0]) },
         { name: "sine", expression: 0.88, samples: centerAndNormalizeWave([8.0, 9.0, 11.0, 12.0, 13.0, 14.0, 15.0, 15.0, 15.0, 15.0, 14.0, 14.0, 13.0, 11.0, 10.0, 9.0, 7.0, 6.0, 4.0, 3.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 2.0, 4.0, 5.0, 6.0]) },
         { name: "flute", expression: 0.8, samples: centerAndNormalizeWave([3.0, 4.0, 6.0, 8.0, 10.0, 11.0, 13.0, 14.0, 15.0, 15.0, 14.0, 13.0, 11.0, 8.0, 5.0, 3.0]) },
         { name: "harp", expression: 0.8, samples: centerAndNormalizeWave([0.0, 3.0, 3.0, 3.0, 4.0, 5.0, 5.0, 6.0, 7.0, 8.0, 9.0, 11.0, 11.0, 13.0, 13.0, 15.0, 15.0, 14.0, 12.0, 11.0, 10.0, 9.0, 8.0, 7.0, 7.0, 5.0, 4.0, 3.0, 2.0, 1.0, 0.0, 0.0]) },
@@ -548,8 +521,8 @@ var beepbox = (function (exports) {
         { name: "electric guitar", expression: 0.2, samples: centerAndNormalizeWave([11.0, 12.0, 12.0, 10.0, 6.0, 6.0, 8.0, 0.0, 2.0, 4.0, 8.0, 10.0, 9.0, 10.0, 1.0, 7.0, 11.0, 3.0, 6.0, 6.0, 8.0, 13.0, 14.0, 2.0, 0.0, 12.0, 8.0, 4.0, 13.0, 11.0, 10.0, 13.0]) },
         { name: "organ", expression: 0.2, samples: centerAndNormalizeWave([11.0, 10.0, 12.0, 11.0, 14.0, 7.0, 5.0, 5.0, 12.0, 10.0, 10.0, 9.0, 12.0, 6.0, 4.0, 5.0, 13.0, 12.0, 12.0, 10.0, 12.0, 5.0, 2.0, 2.0, 8.0, 6.0, 6.0, 5.0, 8.0, 3.0, 2.0, 1.0]) },
         { name: "pan flute", expression: 0.35, samples: centerAndNormalizeWave([1.0, 4.0, 7.0, 6.0, 7.0, 9.0, 7.0, 7.0, 11.0, 12.0, 13.0, 15.0, 13.0, 11.0, 11.0, 12.0, 13.0, 10.0, 7.0, 5.0, 3.0, 6.0, 10.0, 7.0, 3.0, 3.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]) },
-        { name: "glitch", expression: 0.5, samples: centerWave$1([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0]) },
-        { name: "trapezoid", expression: 1.0, samples: centerWave$1([1.0 / 15.0, 6.0 / 15.0, 10.0 / 15.0, 14.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 14.0 / 15.0, 10.0 / 15.0, 6.0 / 15.0, 1.0 / 15.0, -1.0 / 15.0, -6.0 / 15.0, -10.0 / 15.0, -14.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -14.0 / 15.0, -10.0 / 15.0, -6.0 / 15.0, -1.0 / 15.0,]) },
+        { name: "glitch", expression: 0.5, samples: centerWave([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0]) },
+        { name: "trapezoid", expression: 1.0, samples: centerWave([1.0 / 15.0, 6.0 / 15.0, 10.0 / 15.0, 14.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 15.0 / 15.0, 14.0 / 15.0, 10.0 / 15.0, 6.0 / 15.0, 1.0 / 15.0, -1.0 / 15.0, -6.0 / 15.0, -10.0 / 15.0, -14.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -15.0 / 15.0, -14.0 / 15.0, -10.0 / 15.0, -6.0 / 15.0, -1.0 / 15.0,]) },
         { name: "modbox 10% pulse", expression: 0.5, samples: centerAndNormalizeWave([1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]) },
         { name: "modbox sunsoft bass", expression: 1.0, samples: centerAndNormalizeWave([0.0, 0.1875, 0.3125, 0.5625, 0.5, 0.75, 0.875, 1.0, 1.0, 0.6875, 0.5, 0.625, 0.625, 0.5, 0.375, 0.5625, 0.4375, 0.5625, 0.4375, 0.4375, 0.3125, 0.1875, 0.1875, 0.375, 0.5625, 0.5625, 0.5625, 0.5625, 0.5625, 0.4375, 0.25, 0.0]) },
         { name: "modbox loud pulse", expression: 0.5, samples: centerAndNormalizeWave([1.0, 0.7, 0.1, 0.1, 0, 0, 0, 0, 0, 0.1, 0.2, 0.15, 0.25, 0.125, 0.215, 0.345, 4.0]) },
@@ -606,8 +579,8 @@ var beepbox = (function (exports) {
         { name: "wackybox guitar string", expression: 0.6, samples: centerAndNormalizeWave([0, 63, 63, 63, 63, 19, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 11, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 27, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 34, 63, 63, 63, 63]) },
         { name: "wackybox intense", expression: 0.6, samples: centerAndNormalizeWave([36, 25, 33, 35, 18, 51, 22, 40, 27, 37, 31, 33, 25, 29, 41, 23, 31, 31, 45, 20, 37, 23, 29, 26, 42, 29, 33, 26, 31, 27, 40, 25, 40, 26, 37, 24, 41, 32, 0, 32, 33, 29, 32, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31]) },
         { name: "wackybox buzz wave", expression: 0.6, samples: centerAndNormalizeWave([0, 1, 1, 2, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7, 8, 8, 8, 9, 9, 9, 9, 9, 9, 8, 8, 8, 11, 15, 23, 62, 61, 60, 58, 56, 56, 54, 53, 52, 50, 49, 48, 47, 47, 45, 45, 45, 44, 44, 43, 43, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 43, 43, 53]) },
-        { name: "todbox 1/3 pulse", expression: 0.5, samples: centerWave$1([1.0, -1.0, -1.0]) },
-        { name: "todbox 1/5 pulse", expression: 0.5, samples: centerWave$1([1.0, -1.0, -1.0, -1.0, -1.0]) },
+        { name: "todbox 1/3 pulse", expression: 0.5, samples: centerWave([1.0, -1.0, -1.0]) },
+        { name: "todbox 1/5 pulse", expression: 0.5, samples: centerWave([1.0, -1.0, -1.0, -1.0, -1.0]) },
         { name: "todbox slap bass", expression: 0.5, samples: centerAndNormalizeWave([1, 0.5, 0, 0.5, 1.25, 0.5, -0.25, 0.1, -0.1, 0.1, 1.1, 2.1, 3, 3.5, 2.9, 3.3, 2.7, 2.9, 2.3, 2, 1.9, 1.8, 1, 0.7, 0.9, 0.8, 0.4, 0.1, 0.0, 0.2, 0.4, 0.6, 0.5, 0.8]) },
         { name: "todbox harsh wave", expression: 0.45, samples: centerAndNormalizeWave([1.0, -1.0, -1.0, -1.0, 0.5, 0.5, 0.5, 0.7, 0.39, 1.3, 0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]) },
         { name: "todbox accordian", expression: 0.5, samples: centerAndNormalizeWave([0, 1, 1, 2, 2, 1.5, 1.5, 0.8, 0, -2, -3.25, -4, -4.5, -5.5, -6, -5.75, -5.5, -5, -5, -5, -6, -6, -6, -5, -4, -3, -2, -1, 0.75, 1, 2, 3, 4, 5, 6, 6.5, 7.5, 8, 7.75, 6, 5.25, 5, 5, 5, 5, 5, 4.25, 3.75, 3.25, 2.75, 1.25, -0.75, -2, -0.75, 1.25, 1.25, 2, 2, 2, 2, 1.5, -1, -2, -1, 1.5, 2, 2.75, 2.75, 2.75, 3, 2.75, -1, -2, -2.5, -2, -1, -2.25, -2.75, -2, -3, -1.75, 1, 2, 3.5, 4, 5.25, 6, 8, 9.75, 10, 9.5, 9, 8.5, 7.5, 6.5, 5.25, 5, 4.5, 4, 4, 4, 3.25, 2.5, 2, 1, -0.5, -2, -3.5, -4, -4, -4, -3.75, -3, -2, -1]) },
@@ -1093,7 +1066,7 @@ var beepbox = (function (exports) {
         { name: "spread", maxRawVol: Config.supersawSpreadMax, newNoteVol: 0, forSong: false, convertRealFactor: 0, associatedEffect: 12 },
         { name: "saw shape", maxRawVol: Config.supersawShapeMax, newNoteVol: 0, forSong: false, convertRealFactor: 0, associatedEffect: 12 },
     ]);
-    function centerWave$1(wave) {
+    function centerWave(wave) {
         let sum = 0.0;
         for (let i = 0; i < wave.length; i++)
             sum += wave[i];
@@ -1106,7 +1079,7 @@ var beepbox = (function (exports) {
     }
     function centerAndNormalizeWave(wave) {
         let magn = 0.0;
-        centerWave$1(wave);
+        centerWave(wave);
         for (let i = 0; i < wave.length - 1; i++) {
             magn += Math.abs(wave[i]);
         }
@@ -10783,14 +10756,25 @@ li.select2-results__option[role=group] > strong:hover {
                 }];
             return new Soundfont("Loading...", presets, [], [], [], [], "", false);
         }
-        static loadSoundfont(url, sfIndex, doc) {
+        static loadSoundfont(url, sfIndex, chipWaveIndex) {
             return __awaiter$1(this, void 0, void 0, function* () {
+                if (OFFLINE)
+                    if (OFFLINE) {
+                        if (url.slice(0, 5) === "file:") {
+                            const dirname = yield getDirname();
+                            const joined = yield pathJoin(dirname, url.slice(5));
+                            url = joined;
+                        }
+                    }
                 return fetch(url).then((response) => {
                     if (!response.ok) {
-                        return Promise.reject(new Error("Couldn't load sf2."));
+                        sampleLoadingState.statusTable[chipWaveIndex] = 2;
+                        return Promise.reject(new Error("Couldn't load soundfont"));
                     }
                     return response.arrayBuffer();
                 }).then((arrayBuffer) => {
+                    sampleLoadingState.samplesLoaded++;
+                    sampleLoadingState.statusTable[chipWaveIndex] = 0;
                     let name = "";
                     let presets = [];
                     let buffer = new Uint8Array(arrayBuffer);
@@ -10970,12 +10954,15 @@ li.select2-results__option[role=group] > strong:hover {
                                 for (let i = 0; i < samples.length; i++) {
                                     samples[i] = (view.getInt16(postByte + i * 2, true) / 32768);
                                 }
-                                rawSample = centerWave(samples);
+                                rawSample = samples;
                                 intSample = performIntegral(rawSample);
                                 currByte += 8 + size + (size % 2);
                                 break;
                             default:
-                                return Promise.reject("Bad SF2 file.");
+                                sampleLoadingState.statusTable[chipWaveIndex] = 2;
+                                sampleLoadingState.samplesFailed++;
+                                sampleLoadEvents.dispatchEvent(new SampleLoadedEvent(sampleLoadingState.totalSamples, sampleLoadingState.samplesLoaded, sampleLoadingState.samplesFailed));
+                                console.log("Failed to load " + url + ":\n" + "Bad soundfont file.");
                         }
                     }
                     const presetList = phdr.slice();
@@ -11050,7 +11037,10 @@ li.select2-results__option[role=group] > strong:hover {
                     }
                     const success = new Soundfont(name, presets, chipWaves, rawChipWaves, rawRawChipWaves, sampleInfo, url, true);
                     this.loadedSoundfonts[sfIndex] = success;
-                    doc.notifier.changed();
+                    console.log("Loading successful!: ", success);
+                    sampleLoadingState.samplesLoaded++;
+                    sampleLoadingState.statusTable[chipWaveIndex] = 1;
+                    sampleLoadEvents.dispatchEvent(new SampleLoadedEvent(sampleLoadingState.totalSamples, sampleLoadingState.samplesLoaded, sampleLoadingState.samplesFailed));
                     return success;
                 });
             });
@@ -11190,6 +11180,8 @@ li.select2-results__option[role=group] > strong:hover {
         static getGeneratorsOfLevelsFromMidiPitch(soundfontIndex, presetIndex, pitch) {
             const generators = [];
             const sf = Soundfont.loadedSoundfonts[soundfontIndex];
+            if (!sf)
+                return [];
             const preset = sf.presets[presetIndex];
             const globalPresetGens = new Map();
             if (!preset) {
@@ -11282,19 +11274,6 @@ li.select2-results__option[role=group] > strong:hover {
     }
     Soundfont.soundfontURLS = [];
     Soundfont.loadedSoundfonts = [];
-    function centerWave(wave) {
-        let sum = 0.0;
-        for (let i = 0; i < wave.length; i++)
-            sum += wave[i];
-        const average = sum / wave.length;
-        for (let i = 0; i < wave.length; i++)
-            wave[i] -= average;
-        performIntegral(wave);
-        const result = new Float32Array(wave.length + 1);
-        result.set(wave);
-        result[wave.length] = 0;
-        return result;
-    }
 
     const epsilon = (1.0e-24);
     function clamp(min, max, val) {
@@ -14427,7 +14406,9 @@ li.select2-results__option[role=group] > strong:hover {
             const maxApplyArgs = 64000;
             let customSamplesStr = "";
             if (EditorConfig.customSamples != undefined && EditorConfig.customSamples.length > 0) {
-                customSamplesStr = "|" + EditorConfig.customSamples.join("|");
+                for (const encodedUrl of EditorConfig.customSamples) {
+                    customSamplesStr += "|" + encodeURIComponent(encodedUrl);
+                }
             }
             if (buffer.length < maxApplyArgs) {
                 return String.fromCharCode.apply(null, buffer) + customSamplesStr;
@@ -14525,7 +14506,7 @@ li.select2-results__option[role=group] > strong:hover {
                 compressed = compressed.replaceAll("%7C", "|");
                 var compressed_array = compressed.split("|");
                 compressed = compressed_array.shift();
-                if (EditorConfig.customSamples == null || EditorConfig.customSamples.join(", ") != compressed_array.join(", ")) {
+                if (EditorConfig.customSamples == null && compressed_array.length > 0) {
                     Song._restoreChipWaveListToDefault();
                     let willLoadLegacySamples = false;
                     let willLoadNintariboxSamples = false;
@@ -14538,7 +14519,8 @@ li.select2-results__option[role=group] > strong:hover {
                     sampleLoadingState.samplesLoaded = 0;
                     sampleLoadingState.samplesFailed = 0;
                     sampleLoadEvents.dispatchEvent(new SampleLoadedEvent(sampleLoadingState.totalSamples, sampleLoadingState.samplesLoaded, sampleLoadingState.samplesFailed));
-                    for (const url of compressed_array) {
+                    for (const encodedUrl of compressed_array) {
+                        const url = decodeURIComponent(encodedUrl);
                         if (url.toLowerCase() === bundledSamplePacks.legacy) {
                             if (!willLoadLegacySamples) {
                                 willLoadLegacySamples = true;
@@ -16486,6 +16468,7 @@ li.select2-results__option[role=group] > strong:hover {
             const customSampleUrlIndex = customSampleUrls.length;
             customSampleUrls.push(url);
             const chipWaveIndex = Config.chipWaves.length;
+            const sfIndex = Soundfont.loadedSoundfonts.length;
             let urlSliced = url;
             let customSampleRate = 44100;
             let isCustomPercussive = false;
@@ -16721,8 +16704,8 @@ li.select2-results__option[role=group] > strong:hover {
                     sampleLoadingState.totalSamples++;
                 }
                 else {
-                    Soundfont.soundfontURLS.push(url);
-                    startLoadingSoundfont(urlSliced, chipWaveIndex);
+                    Soundfont.loadedSoundfonts[sfIndex] = Soundfont.placeholderSoundfont();
+                    Soundfont.loadSoundfont(urlSliced, sfIndex, chipWaveIndex);
                     sampleLoadingState.statusTable[chipWaveIndex] = 0;
                     sampleLoadingState.urlTable[chipWaveIndex] = urlSliced;
                     sampleLoadingState.totalSamples++;
@@ -17901,6 +17884,7 @@ li.select2-results__option[role=group] > strong:hover {
             this.sfPhases = new Map();
             this.sfInitialNoteFilterInput1 = new Map();
             this.sfInitialNoteFilterInput2 = new Map();
+            this.sfEnvelopePhase = 0;
             this.envelopeComputer = new EnvelopeComputer();
             this.reset();
         }
@@ -17919,6 +17903,7 @@ li.select2-results__option[role=group] > strong:hover {
                 this.prevPitchExpressions[i] = null;
             }
             this.sfPhases.clear();
+            this.sfEnvelopePhase = 0;
             this.sfInitialNoteFilterInput1.clear();
             this.sfInitialNoteFilterInput2.clear();
             for (let i = 0; i < this.noteFilterCount; i++) {
@@ -20318,11 +20303,11 @@ li.select2-results__option[role=group] > strong:hover {
                             tone.passedEndOfNote = false;
                             tone.forceContinueAtStart = forceContinueAtStart;
                             tone.forceContinueAtEnd = forceContinueAtEnd;
-                            if (tone.prevNote && ((tone.prevNote.originalPitch && forceContinueAtStart) || (transition.continues || transition.slides))) {
-                                tone.note.originalPitch = tone.prevNote.originalPitch;
+                            if (playSong && tone.prevNote && (tone.note.continuesLastPattern || (transition.continues || transition.slides))) {
+                                tone.note.originalPitches = tone.prevNote.originalPitches;
                             }
                             else {
-                                tone.note.originalPitch = note.pitches[0];
+                                tone.note.originalPitches = note.pitches.toSorted((a, b) => a - b);
                             }
                             this.computeTone(song, channelIndex, samplesPerTick, tone, false, false);
                         }
@@ -20398,11 +20383,11 @@ li.select2-results__option[role=group] > strong:hover {
                                 tone.passedEndOfNote = passedEndOfNote;
                                 tone.forceContinueAtStart = forceContinueAtStart && prevNoteForThisTone != null;
                                 tone.forceContinueAtEnd = forceContinueAtEnd && nextNoteForThisTone != null;
-                                if (tone.prevNote && ((tone.prevNote.originalPitch && forceContinueAtStart) || (transition.continues || transition.slides))) {
-                                    tone.note.originalPitch = tone.prevNote.originalPitch;
+                                if (tone.prevNote && (tone.note.continuesLastPattern || (transition.continues || transition.slides))) {
+                                    tone.note.originalPitches = tone.prevNote.originalPitches;
                                 }
                                 else {
-                                    tone.note.originalPitch = note.pitches[i];
+                                    tone.note.originalPitches = note.pitches.toSorted((a, b) => a - b);
                                 }
                                 this.computeTone(song, channelIndex, samplesPerTick, tone, false, false);
                             }
@@ -20474,6 +20459,7 @@ li.select2-results__option[role=group] > strong:hover {
             return 1.0 / ((chordSize - 1) * 0.25 + 1.0);
         }
         computeTone(song, channelIndex, samplesPerTick, tone, released, shouldFadeOutFast) {
+            var _a, _b;
             const roundedSamplesPerTick = Math.ceil(samplesPerTick);
             const channel = song.channels[channelIndex];
             const channelState = this.channels[channelIndex];
@@ -20574,9 +20560,10 @@ li.select2-results__option[role=group] > strong:hover {
             }
             else if (instrument.type == 12) {
                 baseExpression = Config.soundfontBaseExpression;
-                if (tone.note && tone.note.originalPitch) {
-                    const gens = Soundfont.getGeneratorsOfLevelsFromMidiPitch(instrument.soundfont, instrument.soundfontPreset, tone.note.originalPitch);
-                    instrumentState.soundfontGens.set(tone.note.originalPitch, gens);
+                if (tone.note && tone.note.originalPitches) {
+                    let pitchIndex = (_b = (_a = tone.note) === null || _a === void 0 ? void 0 : _a.pitches.toSorted((a, b) => a - b).findIndex((pitch) => tone.pitches[0] == pitch)) !== null && _b !== void 0 ? _b : 0;
+                    const gens = Soundfont.getGeneratorsOfLevelsFromMidiPitch(instrument.soundfont, instrument.soundfontPreset, tone.note.originalPitches[pitchIndex]);
+                    instrumentState.soundfontGens.set(tone.pitches[0], gens);
                 }
                 else {
                     const gens = Soundfont.getGeneratorsOfLevelsFromMidiPitch(instrument.soundfont, instrument.soundfontPreset, tone.pitches[0]);
@@ -21755,14 +21742,8 @@ li.select2-results__option[role=group] > strong:hover {
             const sf = Soundfont.loadedSoundfonts[instrumentState.soundfontIndex];
             let pitch = 0;
             let gens;
-            if (tone.note && tone.note.originalPitch) {
-                gens = instrumentState.soundfontGens.get(tone.note.originalPitch);
-                pitch = tone.note.originalPitch;
-            }
-            else {
-                gens = instrumentState.soundfontGens.get(tone.pitches[0]);
-                pitch = tone.pitches[0];
-            }
+            pitch = tone.pitches[0];
+            gens = instrumentState.soundfontGens.get(pitch);
             if (!gens || gens.length == 0)
                 return;
             let expression = +tone.expression;
@@ -21785,7 +21766,7 @@ li.select2-results__option[role=group] > strong:hover {
                     const pitchCorrectionCourse = Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.coarseTune.op);
                     const pitchCorrectionFine = Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.fineTune.op);
                     originalPitch = (originalPitch == 65535) ? sInfo.originalPitch : originalPitch;
-                    const rootFreq = Instrument.frequencyFromPitch(originalPitch - pitchCorrectionCourse - pitchCorrectionFine / 100.0 - sInfo.pCorrection / 100.0);
+                    const rootFreq = Instrument.frequencyFromPitch(originalPitch - pitchCorrectionCourse - pitchCorrectionFine / 100.0 - sInfo.pCorrection / 100.0 + 12);
                     const waveLength = currSample.length;
                     const loopStart = sInfo.loopStart + Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.startloopAddrsOffset.op);
                     const loopEnd = sInfo.loopEnd + Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.endloopAddrsOffset.op);
@@ -21800,13 +21781,18 @@ li.select2-results__option[role=group] > strong:hover {
                     const pitchScale = Math.pow(2, (pitch - originalPitch) * (scaleTuning - 100) / 1200);
                     const sampleRateScale = sInfo.sampleRate / rootFreq;
                     const startOffset = Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.startAddrsOffset.op);
-                    const panAmt = Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.pan.op);
-                    const attenuationScale = Math.pow(10, -Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.initialAttenuation.op) / 200);
                     let phase = ((_d = tone.sfPhases.get(sampleKey)) !== null && _d !== void 0 ? _d : startOffset / waveLength) * waveLength;
                     let phaseDelta = tone.phaseDeltas[0] * sampleRateScale * pitchScale;
+                    let envelopePhase = tone.sfEnvelopePhase;
                     const dataL = synth.tempInstrumentSampleBufferL;
                     const dataR = synth.tempInstrumentSampleBufferR;
                     const stopIndex = bufferIndex + roundedSamplesPerTick;
+                    const panAmt = Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.pan.op);
+                    const sustainAmt = Math.pow(10, -Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.sustainVolEnv.op) / 200);
+                    const delayTime = Math.pow(2, Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.delayVolEnv.op) / 1200) * synth.samplesPerSecond;
+                    const attackTime = Math.pow(2, Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.attackVolEnv.op) / 1200) * synth.samplesPerSecond + delayTime;
+                    const holdTime = Math.pow(2, Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.holdVolEnv.op) / 1200) * synth.samplesPerSecond + attackTime;
+                    const decayTime = Math.pow(2, Soundfont.getGenAmtFromOp(instGens, presetGens, GENERATORS.decayVolEnv.op) / 1200) * synth.samplesPerSecond + holdTime;
                     for (let sampleIndex = bufferIndex; sampleIndex < stopIndex; sampleIndex++) {
                         let index = phase | 0;
                         let nextIndex = index + 1;
@@ -21826,16 +21812,31 @@ li.select2-results__option[role=group] > strong:hover {
                         }
                         const inputSample = a + (b - a) * fraction;
                         const sample = applyFilters(inputSample * volumeScale, initialFilterInput1, initialFilterInput2, filterCount, filters);
-                        const output = sample * layerExpression * attenuationScale;
+                        let envelope = 0;
+                        if (envelopePhase >= delayTime && envelopePhase < attackTime) {
+                            envelope = ((envelopePhase - delayTime) / (attackTime - delayTime));
+                        }
+                        else if (envelopePhase < holdTime) {
+                            envelope = 1;
+                        }
+                        else if (envelopePhase < decayTime) {
+                            envelope = 1 + (sustainAmt - 1) * ((envelopePhase - holdTime) / (decayTime - holdTime));
+                        }
+                        else {
+                            envelope = sustainAmt;
+                        }
+                        const output = sample * layerExpression * envelope;
                         dataL[sampleIndex] += output * Math.cos((panAmt / 500 + 1) * Math.PI * 0.25) * Math.SQRT2;
                         dataR[sampleIndex] += output * Math.cos((panAmt / 500 - 1) * Math.PI * 0.25) * Math.SQRT2;
                         initialFilterInput2 = initialFilterInput1;
                         initialFilterInput1 = inputSample * volumeScale;
                         phase += phaseDelta;
                         phaseDelta *= phaseDeltaScale;
+                        envelopePhase += 1;
                         layerExpression += expressionDelta;
                     }
                     tone.sfPhases.set(sampleKey, phase / waveLength);
+                    tone.sfEnvelopePhase = envelopePhase;
                     synth.sanitizeFilters(filters);
                     tone.sfInitialNoteFilterInput1.set(sampleKey, initialFilterInput1);
                     tone.sfInitialNoteFilterInput2.set(sampleKey, initialFilterInput1);
@@ -53670,12 +53671,6 @@ You should be redirected to the song at:<br /><br />
     editor.updatePlayButton();
     if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("/service_worker.js", { updateViaCache: "all", scope: "/" }).catch(() => { });
-    }
-    for (let i = 0; i < Soundfont.soundfontURLS.length; i++) {
-        Soundfont.loadedSoundfonts[i] = Soundfont.placeholderSoundfont();
-    }
-    for (let i = 0; i < Soundfont.soundfontURLS.length; i++) {
-        Soundfont.loadSoundfont(Soundfont.soundfontURLS[i], i, doc);
     }
 
     exports.ChangePreset = ChangePreset;
